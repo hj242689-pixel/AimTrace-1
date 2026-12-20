@@ -8,6 +8,7 @@ import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
@@ -53,9 +54,24 @@ public final class TrajectoryRenderer {
 		float w = cfg.lineWidth;
 
 		// the flight path
+		// Visual only: start of the line is moved to the hand (and lifted a bit) so it is easy to see,
+		// then blends back to the exact physical path. The end / hit point is never moved.
 		List<Vec3> pts = r.points();
-		for (int i = 0; i + 1 < pts.size(); i++) {
-			line(vc, pose, pts.get(i).subtract(cam), pts.get(i + 1).subtract(cam), argb, w);
+		Vec3 off = Vec3.ZERO;
+		if (cfg.handLine) {
+			float yaw = player.getViewYRot(pt);
+			double side = player.getMainArm() == HumanoidArm.LEFT ? -1.0 : 1.0;
+			off = new Vec3(-Math.cos(Math.toRadians(yaw)) * 0.22 * side, -0.18, -Math.sin(Math.toRadians(yaw)) * 0.22 * side);
+		}
+		off = off.add(0, cfg.lineLiftCm / 100.0, 0);
+		int n = pts.size();
+		double fade = Math.max(1, Math.min(12, n - 1));
+		for (int i = 0; i + 1 < n; i++) {
+			double w0 = Math.max(0.0, 1.0 - i / fade);
+			double w1 = Math.max(0.0, 1.0 - (i + 1) / fade);
+			Vec3 a = pts.get(i).add(off.scale(w0));
+			Vec3 b = pts.get(i + 1).add(off.scale(w1));
+			line(vc, pose, a.subtract(cam), b.subtract(cam), argb, w);
 		}
 
 		// target / landing outline

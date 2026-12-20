@@ -48,6 +48,8 @@ public class AimConfigScreen extends Screen {
 				() -> cfg.missColor = (cfg.missColor + 1) % AimConfig.COLOR_NAMES.length);
 		add(r++, () -> "Outline targets: " + onOff(cfg.outlineTargets), () -> cfg.outlineTargets = !cfg.outlineTargets);
 		add(r++, () -> "Landing marker: " + onOff(cfg.showLandingMarker), () -> cfg.showLandingMarker = !cfg.showLandingMarker);
+		add(r++, () -> "Line starts at hand: " + onOff(cfg.handLine), () -> cfg.handLine = !cfg.handLine);
+		add(r++, () -> "Line height: +" + cfg.lineLiftCm + " cm", () -> cfg.lineLiftCm = cfg.lineLiftCm >= 30 ? 0 : cfg.lineLiftCm + 5);
 		add(r++, () -> "Line width: " + cfg.lineWidth, () -> cfg.lineWidth = cfg.lineWidth % 5 + 1);
 		add(r++, () -> "Opacity: " + cfg.opacity + "%", () -> cfg.opacity = cfg.opacity >= 100 ? 25 : cfg.opacity + 25);
 
