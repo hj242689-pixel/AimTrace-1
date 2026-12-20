@@ -50,7 +50,10 @@ public final class TrajectoryRenderer {
 			case PLAYER -> cfg.rgb(cfg.playerColor);
 			default -> cfg.rgb(cfg.missColor);
 		};
-		int argb = ((cfg.opacity * 255 / 100) << 24) | rgb;
+		int alpha = cfg.opacity * 255 / 100;
+		int argb = (alpha << 24) | rgb;                                   // target outline / marker
+		int lineRgb = cfg.lineMode == 1 ? cfg.rgb(cfg.fixedColor) : rgb;
+		int lineArgb = (alpha << 24) | lineRgb;                           // flight line
 		float w = cfg.lineWidth;
 
 		// the flight path
@@ -71,7 +74,7 @@ public final class TrajectoryRenderer {
 			double w1 = Math.max(0.0, 1.0 - (i + 1) / fade);
 			Vec3 a = pts.get(i).add(off.scale(w0));
 			Vec3 b = pts.get(i + 1).add(off.scale(w1));
-			line(vc, pose, a.subtract(cam), b.subtract(cam), argb, w);
+			line(vc, pose, a.subtract(cam), b.subtract(cam), lineArgb, w);
 		}
 
 		// target / landing outline

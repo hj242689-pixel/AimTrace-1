@@ -49,7 +49,7 @@ public final class TrajectorySimulator {
 
 			// Bow: only while the string is being drawn (hold right click)
 			if (s.is(Items.BOW)) {
-				if (!drawing) {
+				if (!AimConfig.get().showBow || !drawing) {
 					continue;
 				}
 				float f = p.getTicksUsingItem() / 20.0F;
@@ -62,26 +62,36 @@ public final class TrajectorySimulator {
 			}
 			// Trident: only while charging, and only once it can actually be thrown (10 ticks)
 			if (s.is(Items.TRIDENT)) {
-				if (!drawing || p.getTicksUsingItem() < 10) {
+				if (!AimConfig.get().showTrident || !drawing || p.getTicksUsingItem() < 10) {
 					continue;
 				}
 				return new Params(2.5, 0.05, 0.99, 0.99, 0);
 			}
 			// Crossbow: only when loaded
 			if (s.is(Items.CROSSBOW)) {
-				if (CrossbowItem.isCharged(s)) {
+				if (AimConfig.get().showCrossbow && CrossbowItem.isCharged(s)) {
 					return new Params(3.15, 0.05, 0.99, 0.6, 0);
 				}
 				continue;
 			}
 			// Instant throwables: shown while held, no charging needed
-			if (s.is(Items.ENDER_PEARL) || s.is(Items.SNOWBALL) || s.is(Items.EGG)) {
-				return new Params(1.5, 0.03, 0.99, 0.8, 0);
+			AimConfig c = AimConfig.get();
+			if (s.is(Items.ENDER_PEARL)) {
+				if (c.showPearl) {
+					return new Params(1.5, 0.03, 0.99, 0.8, 0);
+				}
+				continue;
 			}
-			if (s.is(Items.SPLASH_POTION) || s.is(Items.LINGERING_POTION)) {
+			if (s.is(Items.SNOWBALL) || s.is(Items.EGG)) {
+				if (c.showSnowEgg) {
+					return new Params(1.5, 0.03, 0.99, 0.8, 0);
+				}
+				continue;
+			}
+			if ((s.is(Items.SPLASH_POTION) || s.is(Items.LINGERING_POTION)) && c.showPotion) {
 				return new Params(0.5, 0.05, 0.99, 0.8, -20F);
 			}
-			if (s.is(Items.EXPERIENCE_BOTTLE)) {
+			if (s.is(Items.EXPERIENCE_BOTTLE) && c.showXp) {
 				return new Params(0.7, 0.07, 0.99, 0.8, -20F);
 			}
 		}
