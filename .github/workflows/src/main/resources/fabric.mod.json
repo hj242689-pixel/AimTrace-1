@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "aimtrace",
+  "version": "${version}",
+  "name": "AimTrace",
+  "description": "Client-side projectile trajectory preview. Yellow = block, green = mob, blue = player. Works on any server (client-only, sends no packets).",
+  "authors": ["MrOpBhaiz"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["com.mropbhaiz.aimtrace.AimTraceClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
