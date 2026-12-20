@@ -2,11 +2,11 @@ package com.mropbhaiz.aimtrace;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderContext;
+import net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderContext;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -40,7 +40,7 @@ public final class TrajectoryRenderer {
 		PoseStack matrices = context.matrices();
 		MultiBufferSource consumers = context.consumers();
 		Vec3 cam = mc.gameRenderer.getMainCamera().position();
-		VertexConsumer vc = consumers.getBuffer(RenderType.lines());
+		VertexConsumer vc = consumers.getBuffer(RenderTypes.lines());
 		PoseStack.Pose pose = matrices.last();
 
 		int rgb = switch (r.kind()) {
